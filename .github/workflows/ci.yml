@@ -89,11 +89,12 @@ jobs:
           "$BIN" --render demo smoke-render.wav
           test -s smoke.wav && test -s smoke-render.wav
 
-      - name: Upload screenshots and smoke output
-        if: steps.detect.outputs.rust == 'true' && always()
+      - name: Upload smoke output on failure
+        if: failure() && steps.detect.outputs.rust == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: smoke-${{ matrix.os }}
+          retention-days: 3
           path: |
             smoke.wav
           if-no-files-found: ignore
