@@ -113,6 +113,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: ChipWave-${{ steps.ver.outputs.ver }}-macos-universal
           path: |
             app/dist/mac/ChipWave-*-macos-universal.dmg
@@ -125,6 +126,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          retention-days: 7
           name: macos-screenshots
           path: |
             ${{ runner.temp }}/macos-*.png
